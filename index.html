@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="SlimBANK — симулятор цифрового банка: регистрация, выпуск карты, PIN-код и начисления каждые 10 минут" />
-<title>SlimBANK NEXT — цифровой банк и игровой мир</title>
+<title>SlimBANK — цифровой банк в кармане</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@500;600;700;800&display=swap');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css');
@@ -3151,7 +3151,8 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
 .v26-rt i{ width:7px; height:7px; border-radius:50%; background:#34D27B; animation:v26pulse 1.8s ease-in-out infinite; }
 .v26-rt.off i{ background:#F2685C; animation:none; }
 </style>
-<link rel="stylesheet" href="./assets/next.css" />
+<link rel="icon" type="image/svg+xml" href="./assets/icons/brand.svg">
+<link rel="stylesheet" href="./assets/ultra.css">
 </head>
 <body>
 <header id="siteHeader">
@@ -3198,7 +3199,7 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
             <button class="btn btn-ghost" data-go="login">У меня есть счёт</button>
           </div>
           <div class="hero-stats">
-            <div><strong data-count="2400000" data-suffix=" клиентов">0</strong><span>открыли счёт в SlimBANK</span></div>
+            <div><strong data-count="0" data-suffix=" реальных клиентов">0</strong><span>демонстрация без реальных счетов</span></div>
             <div><strong data-count="10" data-suffix=" минут">0</strong><span>интервал начислений</span></div>
             <div><strong data-count="16" data-suffix="% годовых">0</strong><span>на накопительном счёте</span></div>
           </div>
@@ -3266,7 +3267,7 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
     <section id="products" class="band-soft">
       <div class="wrap">
         <div class="sec-head reveal">
-          <h2>Три карты — три скорости дохода</h2>
+          <h2>Пять карт — пять тарифов</h2>
           <p>Тариф влияет на размер начисления каждые 10 минут и ставку накопительного счёта. Менять можно в любой момент в кабинете.</p>
         </div>
         <div class="grid-3">
@@ -3405,7 +3406,7 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
                 <div class="field">
                   <label for="phone">Телефон</label>
                   <input id="phone" inputmode="tel" placeholder="+7 900 000-00-00" data-required />
-                  <div class="hint">На него придёт код (покажем на экране)</div>
+                  <div class="hint">Демо-подтверждение: код будет показан на экране. SMS не отправляется.</div>
                   <div class="err">Укажите номер телефона</div>
                 </div>
                 <div class="field">
@@ -3417,14 +3418,14 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
               </div>
               <div class="field">
                 <label for="pass">Пароль для входа</label>
-                <input id="pass" type="password" placeholder="Минимум 4 символа" data-required />
+                <input id="pass" type="password" placeholder="От 8 символов" minlength="8" autocomplete="new-password" data-required />
                 <div class="meter"><i id="passMeter"></i></div>
-                <div class="hint" id="passHint">Любой пароль от 4 символов</div>
+                <div class="hint" id="passHint">Для новых аккаунтов рекомендуется минимум 8 символов</div>
                 <div class="err">Минимум 4 символа</div>
               </div>
               <div class="field">
                 <label for="pass2">Повторите пароль</label>
-                <input id="pass2" type="password" placeholder="Ещё раз" data-required />
+                <input id="pass2" type="password" placeholder="Повторите пароль" minlength="8" autocomplete="new-password" data-required />
                 <div class="err">Пароли не совпадают</div>
               </div>
             </div>
@@ -3478,7 +3479,7 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
             </div>
 
             <div class="form-body step hidden" data-pane="4">
-              <div class="alert info" id="smsAlert">Код отправлен</div>
+              <div class="alert info" id="smsAlert">Демо-код сформирован (SMS не отправляется)</div>
               <div class="field" id="codeField">
                 <label for="code1">Код из SMS</label>
                 <div class="code-inputs">
@@ -3487,7 +3488,7 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
                   <input id="code3" inputmode="numeric" maxlength="1" aria-label="Цифра 3" />
                   <input id="code4" inputmode="numeric" maxlength="1" aria-label="Цифра 4" />
                 </div>
-                <div class="hint">Симулятор: код показан в синей подсказке выше</div>
+                <div class="hint">Демо: код показан выше. Настоящее SMS не отправляется</div>
                 <div class="err">Неверный код — попробуйте ещё раз</div>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="resendCode">Отправить код заново</button>
@@ -4624,7 +4625,7 @@ h2,h3,.v19-h,.panel-head h3{ font-weight:700; }
   }
   function sendSms() {
     smsCode = String(Math.floor(Math.random() * 9000) + 1000);
-    $("#smsAlert").innerHTML = "Код отправлен на " + esc($("#phone").value) + ". Демо-код: <b>" + smsCode + "</b>";
+    $("#smsAlert").innerHTML = "Демо-код сформирован (SMS не отправляется) на " + esc($("#phone").value) + ". Демо-код: <b>" + smsCode + "</b>";
     toast("SMS отправлено", "Код подтверждения: " + smsCode);
   }
 
@@ -9774,9 +9775,9 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
         '<label for="regUser">Юзернейм</label>' +
         '<div class="v19-urow">' +
           '<span class="v19-at">@</span>' +
-          '<input id="regUser" maxlength="20" placeholder="nikita" autocomplete="off" />' +
+          '<input id="regUser" maxlength="20" minlength="4" placeholder="nikita" autocomplete="off" />' +
         '</div>' +
-        '<div class="hint" id="regUserHint">3–20 символов: латиница, цифры, подчёркивание</div>' +
+        '<div class="hint" id="regUserHint">4–20 символов: латиница, цифры, подчёркивание</div>' +
       '</div>' +
       '<div class="field">' +
         '<label>Аватар</label>' +
@@ -11273,18 +11274,7 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
   var V21_RESET_KEY = "slimbank_reset_v21";
   var V21_VER_COST = 1000000000;
 
-  /* --- одноразовая чистка старых аккаунтов --- */
-  (function v21Wipe() {
-    try {
-      if (localStorage.getItem(V21_RESET_KEY)) return;
-      localStorage.removeItem("slimbank_users_v3");
-      localStorage.removeItem("slimbank_session_v3");
-      localStorage.removeItem("slimbank_token_v2");
-      localStorage.removeItem("slimbank_lots_v2");
-      localStorage.removeItem("slimbank_limited_v1");
-      localStorage.setItem(V21_RESET_KEY, "1");
-    } catch (e) {}
-  })();
+  /* v27: account-migration cleanup removed; never delete existing accounts automatically. */
 
   function v21Css() {
     if (document.getElementById("v21css")) return;
@@ -11928,7 +11918,7 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", v22Init);
   setTimeout(v22Init, 60);
   setTimeout(v22Init, 900);
-  setInterval(v22Init, 1500);
+  /* v27: redundant global dark-theme polling removed */
 
 
   /* ============ v23: apple-эмодзи + выбор аватара после SMS ============ */
@@ -11995,10 +11985,7 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
     }
   }
 
-  function v23Emojify() {
-    try { if (typeof v24Emojify === "function") { v24Emojify(); return; } } catch (e) {}
-    try { v23Scan(document.body); } catch (e2) {}
-  }
+  function v23Emojify() { /* v27: native emoji; no CDN images */ }
 
   /* ---------- шаг выбора аватара после кода из SMS ---------- */
   function v23Pane4() {
@@ -12291,7 +12278,15 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
     srv.register(u).then(function (r) {
       if (r && r.ok) {
         if (typeof srv.claimUsername === "function" && u.username) {
-          try { srv.claimUsername(u.username); } catch (e2) {}
+          try { srv.claimUsername(u.username).then(function (claim) {
+            if (!claim || !claim.ok) {
+              if (claim && claim.error === "taken") {
+                u.username = "";
+                try { saveUser(u); render(u, false); } catch (er) {}
+                try { alert("Выбранный юзернейм уже занят на сервере. Откройте профиль и выберите другой."); } catch (er2) {}
+              }
+            }
+          }); } catch (e2) {}
         }
         if (srv.syncNow) srv.syncNow(true);
         return null;
@@ -12410,9 +12405,7 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
     return done;
   }
 
-  function v24Emojify() {
-    try { return v24Walk(document.body); } catch (e) { return 0; }
-  }
+  function v24Emojify() { return 0; /* v27: native emoji, no DOM scans */ }
 
   function v24Init() {
     try { v24Guard(); } catch (e) {}
@@ -12482,11 +12475,7 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
     v25Busy = false;
   }
 
-  function v25Poke(ms) {
-    v25Dirty = true;
-    if (v25Timer) return;
-    v25Timer = setTimeout(v25Flush, ms || 60);
-  }
+  function v25Poke(ms) { /* v27: native emoji */ }
 
   function v25Observe() {
     if (window.__v25obs || !window.MutationObserver || !document.body) return;
@@ -12603,10 +12592,8 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
   }
 
   function v25Init() {
-    try { v24Emoji = v25MakeEmoji; } catch (e) {}
-    try { v25Observe(); } catch (e2) {}
-    try { v25Contacts(); } catch (e3) {}
-    v25Poke(30);
+    /* v27: removed MutationObserver + remote emoji fetches */
+    try { v25Contacts(); } catch (e) {}
   }
 
   window.__v25 = {
@@ -13023,7 +13010,7 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
   else v26Init();
   setTimeout(v26Init, 400);
   setTimeout(v26Init, 1600);
-  setInterval(function () { try { v26Init(); } catch (e) {} }, 3000);
+  /* v27: redundant UI polling removed */
   setInterval(function () { try { v26Tick(); } catch (e) {} }, 4000);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') { try { v26Tick(); } catch (e) {} }
@@ -13439,6 +13426,6 @@ try { window.ic = ic; window.icTicker = icTicker; window.ICON_PATHS = ICON_PATHS
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="./slimbank-config.js"></script>
 <script src="./slimbank-supabase.js"></script>
-<script defer src="./assets/next.js"></script>
+<script defer src="./assets/ultra.js"></script>
 </body>
 </html>

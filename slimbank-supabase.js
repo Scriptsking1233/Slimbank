@@ -261,7 +261,7 @@
           if (c && (c.phone === login || c.email === login || c.username === String(login).replace(/^@/, ""))) { uL = c; break; }
         }
       }
-      if (uL && String(uL.pass || "") === String(pass || "") && CFG.autoRegister !== false) {
+      if (res && res.error === "not_found" && uL && String(uL.pass || "") === String(pass || "") && CFG.autoRegister !== false) {
         return api.register(uL);
       }
       badge("\u0421\u0435\u0440\u0432\u0435\u0440: " + errText(res && res.error), "err");
@@ -490,10 +490,26 @@
     badge("\u0421\u0435\u0440\u0432\u0435\u0440: \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430...", "warn");
 
     api.signIn(login, pass)
-      .catch(function () { badge("\u0421\u0435\u0440\u0432\u0435\u0440: \u043d\u0435\u0442 \u0441\u0432\u044f\u0437\u0438", "off"); })
-      .then(function () {
+      .then(function (result) {
+        if (!result || !result.ok) {
+          var box = document.getElementById("loginError");
+          if (box) {
+            box.classList.remove("hidden");
+            box.textContent = result && result.error === "not_found" ? "Аккаунт не найден на сервере." :
+              result && result.error === "bad_pass" ? "Неверный пароль." :
+              "Не удалось войти. Проверьте соединение и данные аккаунта.";
+          }
+          return;
+        }
+        var error = document.getElementById("loginError");
+        if (error) error.classList.add("hidden");
         f.dataset.slimBypass = "1";
         f.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      })
+      .catch(function () {
+        var box = document.getElementById("loginError");
+        if (box) { box.classList.remove("hidden"); box.textContent = "Сервер не отвечает. Повторите вход позже."; }
+        badge("\u0421\u0435\u0440\u0432\u0435\u0440: \u043d\u0435\u0442 \u0441\u0432\u044f\u0437\u0438", "off");
       });
   }, true);
 
